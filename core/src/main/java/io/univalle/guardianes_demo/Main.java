@@ -74,31 +74,31 @@ public class Main extends ApplicationAdapter {
     // =====================================================
 
     //El personaje inicia en la coordenada (150,370)
-    private float posXPersonaje = 150;
-    private float posYPersonaje = 370;
+    private float posXPersonaje = 430;
+    private float posYPersonaje = 150;
 
     //El personaje mide 50 de ancho por 70 de alto
-    private float ancho = 50;
-    private float altoNormal = 70;
+    private float ancho = 140;
+    private float altoNormal = 180;
     //tamaño del personaje al agacharse
-    private float altoCrouch = 70;
+    private float altoCrouch = 130;
 
     //velocidad a la que se mueve el personaje 200 frames por seg.
-    private float velocidadMovimiento = 200f;
+    private float velocidadMovimiento = 300f;
 
     // =====================================================
     // CONSTANTES DE FÍSICA
     // =====================================================
 
     private static final float GRAVEDAD = -1000f;
-    private static final float VELOCIDAD_SALTO = 450f;
+    private static final float VELOCIDAD_SALTO = 550f;
 
     // =====================================================
     // CONTROL DE SALTO
     // =====================================================
 
     private boolean estaSaltando = false;
-    private float velocidadY = 0f;
+    private float velocidadY = 10f;
 
     // =====================================================
     // CONTROL DE AGACHARSE
@@ -159,7 +159,7 @@ public class Main extends ApplicationAdapter {
 
         camera.update();
 
-        fondo = new Texture("background.png");
+        fondo = new Texture("fondoMedieval.jpg");
 
         // ---------------------------------------------
         // Animación caminar
@@ -167,10 +167,10 @@ public class Main extends ApplicationAdapter {
 
         personajeWalk = new Texture[4];
 
-        personajeWalk[0] = new Texture("characters/player/guardian/walk/walk_1.png");
-        personajeWalk[1] = new Texture("characters/player/guardian/walk/walk_2.png");
-        personajeWalk[2] = new Texture("characters/player/guardian/walk/walk_3.png");
-        personajeWalk[3] = new Texture("characters/player/guardian/walk/walk_4.png");
+        personajeWalk[0] = new Texture("characters/player/guardian/walk/caminar1.png");
+        personajeWalk[1] = new Texture("characters/player/guardian/walk/caminar2.png");
+        personajeWalk[2] = new Texture("characters/player/guardian/walk/caminar3.png");
+        personajeWalk[3] = new Texture("characters/player/guardian/walk/caminar4.png");
 
         // ---------------------------------------------
         // Animación salto
@@ -178,49 +178,49 @@ public class Main extends ApplicationAdapter {
 
         personajeJump = new Texture[3];
 
-        personajeJump[0] = new Texture("characters/player/guardian/jump/jump_1.png");
-        personajeJump[1] = new Texture("characters/player/guardian/jump/jump_2.png");
-        personajeJump[2] = new Texture("characters/player/guardian/jump/jump_3.png");
+        personajeJump[0] = new Texture("characters/player/guardian/jump/saltar1.png");
+        personajeJump[1] = new Texture("characters/player/guardian/jump/saltar2.png");
+        personajeJump[2] = new Texture("characters/player/guardian/jump/saltar3.png");
 
         // ---------------------------------------------
         // Animación agacharse
         // ---------------------------------------------
 
-        personajeCrouch = new Texture[2];
+        personajeCrouch = new Texture[3];
 
-        personajeCrouch[0] = new Texture("characters/player/guardian/crouch/crouch_1.png");
-        personajeCrouch[1] = new Texture("characters/player/guardian/crouch/crouch_2.png");
+        personajeCrouch[0] = new Texture("characters/player/guardian/crouch/agachar1.png");
+        personajeCrouch[1] = new Texture("characters/player/guardian/crouch/agachar2.png");
+        personajeCrouch[2] = new Texture("characters/player/guardian/crouch/agachar3.png");
 
         // ---------------------------------------------
         // Texturas de bloques
         // ---------------------------------------------
 
-        bloques = new Texture[4];
+        bloques = new Texture[3];
 
-        bloques[0] = new Texture("blocks/block_1.png");
-        bloques[1] = new Texture("blocks/block_2.png");
-        bloques[2] = new Texture("blocks/block_3.png");
-        bloques[3] = new Texture("blocks/block_4.png");
+        bloques[0] = new Texture("blocks/barril.png");
+        bloques[1] = new Texture("blocks/caja.png");
+        bloques[2] = new Texture("blocks/pinchos.png");
 
         personajeActual = personajeWalk[0];
 
         // ---------------------------------------------
         // Inicializar botones táctiles
         // ---------------------------------------------
-        btnIzquierdaActivo = new Texture("buttons/izquierda_activo.png");
-        btnIzquierdaInactivo = new Texture("buttons/izquierda_inactivo.png");
-        btnDerechaActivo = new Texture("buttons/derecha_activo.png");
-        btnDerechaInactivo = new Texture("buttons/derecha_inactivo.png");
-        btnArribaActivo = new Texture("buttons/arriba_activo.png");
-        btnArribaInactivo = new Texture("buttons/arriba_inactivo.png");
-        btnAbajoActivo = new Texture("buttons/abajo_activo.png");
-        btnAbajoInactivo = new Texture("buttons/abajo_inactivo.png");
+        btnIzquierdaActivo = new Texture("buttons/iActivo.png");
+        btnIzquierdaInactivo = new Texture("buttons/Izquierda.png");
+        btnDerechaActivo = new Texture("buttons/dActivo.png");
+        btnDerechaInactivo = new Texture("buttons/derecha.png");
+        btnArribaActivo = new Texture("buttons/AActivo.png");
+        btnArribaInactivo = new Texture("buttons/arriba.png");
+        btnAbajoActivo = new Texture("buttons/abActivo.png");
+        btnAbajoInactivo = new Texture("buttons/abajo.png");
 
         // Regiones táctiles para los dedos pulgares (tamaño 160x160)
-        rectBtnIzquierda = new Rectangle(80, 80, 160, 160);
-        rectBtnDerecha = new Rectangle(280, 80, 160, 160);
-        rectBtnAbajo = new Rectangle(1360, 80, 160, 160);
-        rectBtnArriba = new Rectangle(1560, 240, 160, 160);
+        rectBtnIzquierda = new Rectangle(80, 80, 140, 140);
+        rectBtnDerecha = new Rectangle(280, 80, 140, 140);
+        rectBtnAbajo = new Rectangle(1360, 80, 140, 140);
+        rectBtnArriba = new Rectangle(1560, 240, 140, 140);
 
         inicializarPlataformas();
     }
@@ -241,17 +241,17 @@ public class Main extends ApplicationAdapter {
 
         // Bloques elevados
 
-        plataformas.add(new Rectangle(700, 400, 50, 50));
+        plataformas.add(new Rectangle(160, 125, 150, 130));
         plataformasTipo.add(0);
 
-        plataformas.add(new Rectangle(800, 450, 50, 50));
+        plataformas.add(new Rectangle(600, 125, 150, 150));
         plataformasTipo.add(1);
 
-        plataformas.add(new Rectangle(900, 500, 50, 50));
+        plataformas.add(new Rectangle(1000, 130, 150, 150));
         plataformasTipo.add(2);
 
-        plataformas.add(new Rectangle(1000, 370, 50, 50));
-        plataformasTipo.add(3);
+        plataformas.add(new Rectangle(1455, 125, 150, 130));
+        plataformasTipo.add(0);
     }
 
     // =====================================================
@@ -367,6 +367,51 @@ public class Main extends ApplicationAdapter {
     }
 
     // =====================================================
+    // OBTENER CAJA DE COLISIÓN (HITBOX) DEL PERSONAJE Y PLATAFORMAS
+    // =====================================================
+
+    private Rectangle getHitbox() {
+        float altoActual = estaAgachado ? altoCrouch : altoNormal;
+        // Hitbox ajustado para eliminar el "aire" alrededor del personaje
+        float hitboxAncho = 70f;
+        float hitboxOffsetX = (ancho - hitboxAncho) / 2f; // 35px a cada lado
+
+        return new Rectangle(
+            posXPersonaje + hitboxOffsetX,
+            posYPersonaje,
+            hitboxAncho,
+            altoActual
+        );
+    }
+
+    private Rectangle getPlataformaHitbox(int index) {
+        Rectangle p = plataformas.get(index);
+        int tipo = plataformasTipo.get(index);
+
+        // Descuentos para eliminar el "aire" transparente de las imágenes (arriba y lados)
+        float recorteArriba = 0;
+        float recorteLados = 0;
+
+        if (tipo == 0) {       // Barril
+            recorteArriba = 20f;
+            recorteLados = 18f;
+        } else if (tipo == 1) { // Caja
+            recorteArriba = 25f;
+            recorteLados = 12f;
+        } else if (tipo == 2) { // Pinchos
+            recorteArriba = 30f;
+            recorteLados = 15f;
+        }
+
+        return new Rectangle(
+            p.x + recorteLados,
+            p.y,
+            Math.max(10f, p.width - (recorteLados * 2f)),
+            Math.max(10f, p.height - recorteArriba)
+        );
+    }
+
+    // =====================================================
     // ENTRADAS (TECLADO Y PANTALLA TÁCTIL)
     // =====================================================
 
@@ -420,18 +465,62 @@ public class Main extends ApplicationAdapter {
         // Guardamos el estado actual del botón para la siguiente iteración (evita saltos infinitos al mantener el dedo pulsado)
         arribaPresionadoAnterior = botonArribaActivo;
 
-        // 1. Mover a la izquierda
+        // 1. Mover horizontalmente
+        float dx = 0;
         if (moverIzq) {
-            posXPersonaje -= velocidadMovimiento * deltaTime;
+            dx -= velocidadMovimiento * deltaTime;
             seEstaMoviendo = true;
             mirandoDerecha = false; // El personaje mira a la izquierda
         }
 
-        // 2. Mover a la derecha
         if (moverDer) {
-            posXPersonaje += velocidadMovimiento * deltaTime;
+            dx += velocidadMovimiento * deltaTime;
             seEstaMoviendo = true;
             mirandoDerecha = true; // El personaje mira a la derecha
+        }
+
+        // Aplicar desplazamiento horizontal y resolver colisiones laterales con plataformas
+        if (dx != 0) {
+            posXPersonaje += dx;
+
+            Rectangle jugador = getHitbox();
+            float hitboxOffsetX = (ancho - jugador.width) / 2f;
+
+            for (int i = 0; i < plataformas.size; i++) {
+                Rectangle plataforma = getPlataformaHitbox(i);
+                if (jugador.overlaps(plataforma)) {
+                    if (dx > 0) {
+                        // Moviéndose a la derecha: choca contra el lado izquierdo del objeto
+                        posXPersonaje = plataforma.x - jugador.width - hitboxOffsetX;
+                    } else if (dx < 0) {
+                        // Moviéndose a la izquierda: choca contra el lado derecho del objeto
+                        posXPersonaje = plataforma.x + plataforma.width - hitboxOffsetX;
+                    }
+                    jugador = getHitbox();
+                }
+            }
+        }
+
+        // -----------------------------------------------------
+        // LÍMITES DE PANTALLA (Evitar que el personaje salga del mundo)
+        // -----------------------------------------------------
+        Rectangle jugadorActual = getHitbox();
+        float offsetX = (ancho - jugadorActual.width) / 2f;
+
+        if (posXPersonaje + offsetX < 0) {
+            posXPersonaje = -offsetX;
+        } else if (posXPersonaje + offsetX + jugadorActual.width > ANCHO_MUNDO) {
+            posXPersonaje = ANCHO_MUNDO - jugadorActual.width - offsetX;
+        }
+
+        // 2. Agacharse
+        if (!estaSaltando && agacharsePresionado) {
+            estaAgachado = true;
+
+            crouchFrameIndex = 1;
+            tiempoAnimacion = 0;
+
+            personajeActual = personajeCrouch[1];
         }
 
         // 3. Saltar
@@ -445,17 +534,7 @@ public class Main extends ApplicationAdapter {
             personajeActual = personajeJump[0];
         }
 
-        // 4. Agacharse
-        if (!estaSaltando && agacharsePresionado) {
-            estaAgachado = true;
-
-            crouchFrameIndex = 1;
-            tiempoAnimacion = 0;
-
-            personajeActual = personajeCrouch[1];
-        }
-
-        // 5. Estado de reposo (Quieto)
+        // 4. Estado de reposo (Quieto)
         if (!seEstaMoviendo && !estaSaltando && !estaAgachado) {
             frameActual = 0;
             tiempoAnimacion = 0;
@@ -470,179 +549,97 @@ public class Main extends ApplicationAdapter {
 
     private void updatePhysics(float deltaTime) {
 
-        //System.out.println("Saltando = " + estaSaltando);
         // --------------------------------------------------
-        // Verificar si existe una plataforma debajo
-        // del personaje
+        // Verificar si existe una plataforma debajo del personaje
         // --------------------------------------------------
-
         boolean haySueloDebajo = false;
+        Rectangle jugadorHitbox = getHitbox();
 
-        // Calcular el centro de los pies del personaje
-        float centroJugador = posXPersonaje + (ancho / 2);
-
-        // Recorrer todas las plataformas
         for (int i = 0; i < plataformas.size; i++) {
+            Rectangle plataforma = getPlataformaHitbox(i);
+            float parteSuperiorPlataforma = plataforma.y + plataforma.height;
 
-            Rectangle plataforma = plataformas.get(i);
+            boolean estaDentroDelAncho = (jugadorHitbox.x + jugadorHitbox.width > plataforma.x)
+                && (jugadorHitbox.x < plataforma.x + plataforma.width);
 
-            // Parte superior de la plataforma
-            float parteSuperiorPlataforma =
-                plataforma.y + plataforma.height;
-
-            // Verificar si el centro del personaje
-            // está dentro del ancho de la plataforma
-
-            boolean estaDentroDelAncho =
-                centroJugador >= plataforma.x
-                    &&
-                    centroJugador <= plataforma.x + plataforma.width;
-
-            // Verificar si los pies están sobre la plataforma
-
-            boolean estaSobreLaPlataforma =
-                Math.abs(posYPersonaje - parteSuperiorPlataforma) < 2;
+            boolean estaSobreLaPlataforma = Math.abs(posYPersonaje - parteSuperiorPlataforma) < 5;
 
             if (estaDentroDelAncho && estaSobreLaPlataforma) {
-
                 haySueloDebajo = true;
                 break;
             }
         }
 
-        // Si ya no existe suelo debajo,
-        // el personaje debe comenzar a caer
-
-        // Si está por encima del suelo principal
-        if (posYPersonaje > 370) {
-
-            // Si ya no hay plataforma debajo
-            if (!haySueloDebajo) {
-
-                // Comienza a caer
-                estaSaltando = true;
-            }
+        // Si ya no existe suelo debajo y está elevado, el personaje comienza a caer
+        if (posYPersonaje > 140 && !haySueloDebajo && !estaSaltando) {
+            estaSaltando = true;
+            velocidadY = 0;
         }
 
-        // Si no está saltando ni cayendo,
-        // no es necesario continuar
-
+        // Si no está saltando ni cayendo, finaliza la física vertical
         if (!estaSaltando) {
             return;
         }
 
         // --------------------------------------------------
-        // Guardar la posición anterior de los pies
+        // Movimiento vertical
         // --------------------------------------------------
-
         float posicionAnteriorY = posYPersonaje;
 
-        // --------------------------------------------------
-        // Aplicar gravedad
-        // --------------------------------------------------
-
         velocidadY += GRAVEDAD * deltaTime;
-
-        // --------------------------------------------------
-        // Mover personaje verticalmente
-        // --------------------------------------------------
-
         posYPersonaje += velocidadY * deltaTime;
 
-        // --------------------------------------------------
-        // Rectángulo de colisión del personaje
-        // --------------------------------------------------
-
-        Rectangle jugador = new Rectangle(
-            posXPersonaje,
-            posYPersonaje,
-            ancho,
-            altoNormal
-        );
+        Rectangle jugador = getHitbox();
 
         // --------------------------------------------------
-        // Verificar colisiones con plataformas
+        // Verificar colisiones verticales con plataformas
         // --------------------------------------------------
-
         for (int i = 0; i < plataformas.size; i++) {
+            Rectangle plataforma = getPlataformaHitbox(i);
+            float parteSuperiorPlataforma = plataforma.y + plataforma.height;
 
-            Rectangle plataforma = plataformas.get(i);
+            boolean coincideEnX = (jugador.x + jugador.width > plataforma.x)
+                && (jugador.x < plataforma.x + plataforma.width);
 
-            // Parte superior de la plataforma
+            if (coincideEnX) {
+                // Aterrizar sobre una plataforma (cayendo)
+                if (velocidadY <= 0) {
+                    boolean estabaArriba = posicionAnteriorY >= parteSuperiorPlataforma - 5;
+                    boolean ahoraEstaAbajo = posYPersonaje <= parteSuperiorPlataforma;
 
-            float parteSuperiorPlataforma =
-                plataforma.y + plataforma.height;
+                    if (estabaArriba && ahoraEstaAbajo) {
+                        posYPersonaje = parteSuperiorPlataforma;
+                        velocidadY = 0;
+                        estaSaltando = false;
 
-            // Verificar si el personaje coincide con el ancho
-            // de la plataforma
+                        jumpFrameIndex = 0;
+                        tiempoAnimacion = 0;
+                        personajeActual = personajeWalk[0];
+                        break;
+                    }
+                }
+                // Colisión con la parte inferior de una plataforma (subiendo)
+                else if (velocidadY > 0) {
+                    float parteInferiorPlataforma = plataforma.y;
+                    boolean estabaAbajo = posicionAnteriorY + jugador.height <= parteInferiorPlataforma + 10;
+                    boolean ahoraSuperaInferior = posYPersonaje + jugador.height >= parteInferiorPlataforma;
 
-            boolean entraPorLaIzquierda =
-                jugador.x + jugador.width > plataforma.x;
-
-            boolean entraPorLaDerecha =
-                jugador.x < plataforma.x + plataforma.width;
-
-            boolean coincideEnX =
-                entraPorLaIzquierda && entraPorLaDerecha;
-
-            // Verificar que el personaje esté cayendo
-
-            boolean estaCayendo =
-                velocidadY <= 0;
-
-            // Antes del movimiento los pies estaban arriba
-
-            boolean estabaArriba =
-                posicionAnteriorY >= parteSuperiorPlataforma;
-
-            // Después del movimiento los pies quedaron abajo
-
-            boolean ahoraEstaAbajo =
-                posYPersonaje <= parteSuperiorPlataforma;
-
-            // Si estaba arriba y ahora abajo,
-            // cruzó la superficie de la plataforma
-
-            if (coincideEnX
-                && estaCayendo
-                && estabaArriba
-                && ahoraEstaAbajo) {
-
-                // Colocar los pies sobre la plataforma
-
-                posYPersonaje = parteSuperiorPlataforma;
-
-                // Detener la caída
-
-                velocidadY = 0;
-
-                // Ya no está saltando
-
-                estaSaltando = false;
-
-                // Reiniciar animación
-
-                jumpFrameIndex = 0;
-                tiempoAnimacion = 0;
-
-                personajeActual = personajeWalk[0];
-
-                break;
+                    if (estabaAbajo && ahoraSuperaInferior) {
+                        posYPersonaje = parteInferiorPlataforma - jugador.height;
+                        velocidadY = 0; // Detener el salto hacia arriba
+                        break;
+                    }
+                }
             }
         }
 
         // --------------------------------------------------
-        // Evitar que caiga fuera de la pantalla
+        // Evitar que caiga fuera del suelo del mundo (y = 140)
         // --------------------------------------------------
-
-        if (posYPersonaje < 370) {
-
-            posYPersonaje = 370;
-
+        if (posYPersonaje < 140) {
+            posYPersonaje = 140;
             velocidadY = 0;
-
             estaSaltando = false;
-
             personajeActual = personajeWalk[0];
         }
     }
